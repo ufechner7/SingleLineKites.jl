@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Uwe Fechner
+# SPDX-License-Identifier: MPL-2.0
+
+using Pkg
+if dirname(Pkg.project().path) == dirname(@__DIR__)
+    Pkg.activate(@__DIR__)
+end
+
+using Test
+using SingleLineKites
+
+@testset "SingleLineKites.jl" begin
+    include("test_data.jl")
+end
+nothing
