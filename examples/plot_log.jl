@@ -5,6 +5,10 @@
 #
 #     include("examples/plot_log.jl")
 #     plot_log("parking")
+#
+# Or as a script, which runs until the window is closed:
+#
+#     bin/run_julia examples/plot_log.jl parking
 
 using Pkg
 if dirname(Pkg.project().path) != @__DIR__
@@ -31,5 +35,10 @@ function plot_log(name)
     linkxaxes!(axes...)
     display(fig)
     return fig
+end
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    fig = plot_log(only(ARGS))
+    wait(GLMakie.Makie.getscreen(fig.scene))
 end
 nothing

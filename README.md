@@ -58,7 +58,7 @@ Use `?init`, `?warmup!` and `?SingleLineKites.step!` for the arguments, for exam
 | `examples/steering_step.jl` | the V3 kite flies straight, and then turns after a step of the steering     |
 | `examples/plot_log.jl`      | plot the log of one of them                                                 |
 
-In the Julia session:
+In the Julia session of `bin/run_julia`, type `menu()` to run them and to plot their logs. Or without the menu:
 
 ```julia
 include("examples/parking.jl")
