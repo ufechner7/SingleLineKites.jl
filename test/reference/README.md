@@ -26,11 +26,21 @@ with the package versions of its `Manifest-v1.13.toml.default`. That file pins S
 
 ## Settings that are not in the start state
 
-V3Kite.jl changes the kite of `struc_geometry.yaml` in its code. To repeat the flight, do the same:
+V3Kite.jl changes the kite of its `struc_geometry.yaml` in its code. In SingleLineKites.jl, the first two of these values
+are in `data/v3/struc_geometry.yaml`, and the last follows from the `depower` of the settings:
 
 - `body_frame_damping` of `[0, 0, 20]` 1/s for all points that have a damping in the file, instead of 30 on all axes
 - `compression_frac` of 0.01 for all segments but those of the tether
 - a depower tape (segment 88) of 1.7 m, which is 30 %, instead of 2.2 m
+
+## Agreement
+
+`test/test_reference.jl` repeats the flight with the recorded lengths of the tapes. The limits are 1 cm for the position
+of any point and 1 % for the winch force. In December 2026 the largest differences were 9.7 mm and 0.47 %.
+
+The difference of the positions is below 0.1 mm in straight flight and grows during the turn. It is not an error of the
+solver: it stays the same with a tolerance of 1e-7 and with FBDF. It is also not caused by `body_frame_damping`: without
+it, the difference is still about 9 mm. The cause is not known.
 
 ## Columns of `v3_flight.arrow`
 
