@@ -32,6 +32,9 @@
 - Calculate the drag of all parts at once in `step!`, `lift_drag`, `total_drag` and `drag_coeffs`, which takes much less time.
 - Update SymbolicAWEModels2.jl to commit `ec390ef`, which no longer collects the loads again after each change of the tape lengths.
   With the change above, a step of `simple_sinus.jl` takes 1.2 ms instead of 4.4 ms.
+- Update SymbolicAWEModels2.jl to commit `6f30ae0`, which sets the lengths of the tapes about six times faster. With it,
+  `simple_sinus.jl` runs about 26 times faster than real time instead of 19 times (without compilation), with the same
+  results.
 - Precompile the simulation of the kite with two plates. This makes the first `init` of a session more than two times faster.
 - Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.
 - Add the argument `solver` of `init`, and the menu entry `select_solver`, which saves the solver of the examples in
