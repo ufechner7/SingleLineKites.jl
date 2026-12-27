@@ -43,7 +43,9 @@ solver: it stays the same with a tolerance of 1e-7 and with FBDF. It is also not
 it, the difference is still about 9 mm. The cause is not known.
 
 It also settles the kite and flies it parked, with the same controller, but only for 80 s. In December 2026, the settled
-kite was at most 4.2 mm away from `v3_start.arrow`, and its winch force was 0.09 % lower. After 180 s, the elevation, azimuth
+kite was at most 4.2 mm away from `v3_start.arrow`, and its winch force was 0.09 % lower. This needs the solver and the
+tolerance of the reference, FBDF and 0.01: with a tolerance of 0.001, or with `dnordsieckbdf_schur`, the force is 1.6 to 1.8 %
+higher. After 180 s, the elevation, azimuth
 and heading of the parked kite differed from `v3_parked.arrow` by less than 0.001° and the winch force by 0.01 N.
 
 ## Columns of `v3_flight.arrow`

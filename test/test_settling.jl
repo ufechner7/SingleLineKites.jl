@@ -34,13 +34,15 @@ using SingleLineKites: fnv1a, settled_state_name, step!
 
     @testset "solver" begin
         states = mktempdir()
-        settled(; cache_path = states)
-        file = joinpath(states, only(readdir(states)))
-        saved = mtime(file)
-        s = settled(; solver = "dnordsieckbdf_schur", cache_path = states)
-        @test mtime(file) == saved && length(readdir(states)) == 1  # the same settled state
+        s = settled(; cache_path = states)
         @test s.set.solver == "dnordsieckbdf_schur"
         @test nameof(typeof(s.sam.integrator.alg)) == :DNordsieckBDF
+        file = joinpath(states, only(readdir(states)))
+        saved = mtime(file)
+        s = settled(; solver = "fbdf", cache_path = states)
+        @test mtime(file) == saved && length(readdir(states)) == 1  # the same settled state
+        @test s.set.solver == "fbdf"
+        @test nameof(typeof(s.sam.integrator.alg)) == :FBDF
         @test_throws "unknown solver" settled(; solver = "euler", cache_path = mktempdir())
     end
 

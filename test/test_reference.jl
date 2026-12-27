@@ -54,8 +54,9 @@ end
     folder = joinpath(@__DIR__, "reference")
     project = joinpath(pkgdir(SingleLineKites), "data", "v3", "system_psm.yaml")
     cache_path = mktempdir()
-    # the conditions of the reference, which are those of the settings
-    s = init(15.4, 250.0; system_yaml = project, cache_path, sim_time = 80)
+    # the conditions of the reference, which are those of the settings, but with its solver: at the tolerance of 0.01, the
+    # winch force of the settled kite depends on the solver by up to 2 %
+    s = init(15.4, 250.0; system_yaml = project, solver = "fbdf", cache_path, sim_time = 80)
     (; sam) = s
     state = only(load_log("v3_start"; path = folder).syslog)
     distances = [hypot((run_value(sam, :points, i, :pos_w) - [state.X[i], state.Y[i], state.Z[i]])...)

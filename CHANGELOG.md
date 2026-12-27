@@ -36,3 +36,5 @@
 - Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.
 - Add the argument `solver` of `init`, and the menu entry `select_solver`, which saves the solver of the examples in
   `data/gui.yml`. All solvers use the same settled state.
+- Use the solver `dnordsieckbdf_schur` instead of `FBDF` by default, in the settings of both kites and in `data/gui.yml.default`.
+  With it, `simple_sinus.jl` runs 10 to 16 % faster. Each kite is settled again once.

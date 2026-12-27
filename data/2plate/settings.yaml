@@ -8,7 +8,7 @@ initial:
     elevations: [50]       # initial elevation angle, close to that of the parked kite [deg]
 
 solver:
-    solver: "FBDF"
+    solver: "dnordsieckbdf_schur"
     abs_tol: 0.01          # absolute tolerance of the DAE solver [m, m/s]
     rel_tol: 0.01          # relative tolerance of the DAE solver [-]
     relaxation: 0.6        # relaxation factor of inner linear Newton solver, needed for quasi-steady solver
