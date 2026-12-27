@@ -1,8 +1,13 @@
 # The kite with two plates
 
-A small test kite. The files are unchanged copies from the folder `data/2plate_kite` of
+A small test kite. `kite_settings.yaml` is new. The other files are copies from the folder `data/2plate_kite` of
 [SymbolicAWEModels.jl](https://github.com/OpenSourceAWE/SymbolicAWEModels.jl), commit
-`492d79b4`. `system.yaml` names the others.
+`492d79b4`. `system.yaml` names the others. Changes:
 
-They are under the LGPL-3.0-only, see [LICENSE](LICENSE), and not under the license of
+- `system.yaml` also names `kite_settings.yaml`
+- `settings.yaml` has the speed of the steering tapes
+- `vsm_settings.yaml` has the panel distribution `BILLOWING`, which SymbolicAWEModels2.jl needs,
+  with a billowing of 0, because otherwise the forces on the left and the right half differ by 2.5 %
+
+The copies are under the LGPL-3.0-only, see [LICENSE](LICENSE), and not under the license of
 this repository.

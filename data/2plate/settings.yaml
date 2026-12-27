@@ -16,6 +16,9 @@ kite:
     physical_model: "2plate"            # name of the kite model to use (2plate, ram, etc.)
     mass: 0.0                               # kite mass [kg]
 
+kcu:
+    v_steering: 0.2        # speed of the steering tapes                    [1/s]
+
 tether:
     cd_tether: 0.958
     unit_damping: 0.0
