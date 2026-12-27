@@ -68,7 +68,7 @@ function damped_points(definition)
 end
 
 """The segments of the tether and the bridle: all without those between two points of the wing."""
-line_segments(sam) = [k for (k, segment) in enumerate(sam.definition.segments) if !all(i -> is_wing_node(sam, i), segment.points)]
+line_segments(sam) = [k for (k, segment) in enumerate(sam.definition.segments) if !all(i -> is_wing_node(sam.definition, i), segment.points)]
 
 """
     settle!(sam, kite, settle; rel_depower, damping_per_stiffness = nothing)

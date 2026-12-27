@@ -236,11 +236,13 @@ function step!(s::SingleLineKite; rel_depower = 0.0, rel_steering = 0.0, v_wind_
         turbulent && (set.wind_vec = mean_wind)
     end
     state.set_steering, state.var_14 = rel_steering, rel_depower
-    lift, wing_drag = lift_drag(s)
-    total, smallest = total_drag(s)[3], drag_floor(sam)
-    state.var_15 = wing_drag > smallest ? lift / wing_drag : NaN
+    # calculated once, because it needs the loads of the whole kite
+    (; lift, drags) = aero_forces(sam, s.parts.kcu)
+    force, total = dynamic_force(sam), sum(drags)
+    smallest = drag_floor(force)
+    state.var_15 = drags.wing > smallest ? lift / drags.wing : NaN
     state.var_16 = total > smallest ? lift / total : NaN
-    state.var_01, state.var_09, state.var_10, state.var_11 = drag_coeffs(s)
+    state.var_01, state.var_09, state.var_10, state.var_11 = drag_coeffs(drags, force)
     log!(s.logger, state)
     return nothing
 end
@@ -396,7 +398,10 @@ v_wind_kite(s::SingleLineKite) = s.set.profile_law == 0 ? s.set.wind_vec :
 
 The lift and the drag of the wing [N].
 """
-lift_drag(s::SingleLineKite) = compute_lift(s.sam), compute_drag(s.sam)
+function lift_drag(s::SingleLineKite)
+    (; lift, drags) = aero_forces(s.sam, s.parts.kcu)
+    return lift, drags.wing
+end
 
 """
     cl_cd(s::SingleLineKite) -> (cl, cd)
@@ -415,8 +420,9 @@ end
 The drag of the wing, that of the tether, the bridle and the KCU, and the sum [N].
 """
 function total_drag(s::SingleLineKite)
-    wing_drag, tether_drag = compute_drag(s.sam), compute_tether_drag(s.sam)
-    return wing_drag, tether_drag, wing_drag + tether_drag
+    (; wing, tether, bridle, kcu) = aero_forces(s.sam, s.parts.kcu).drags
+    tether_drag = tether + bridle + kcu
+    return wing, tether_drag, wing + tether_drag
 end
 
 """
@@ -426,17 +432,8 @@ The drag coefficients of the parts of the kite, all for the projected area of th
 1.225 kg/m³. Each point counts for one part, so their sum is the coefficient of [`total_drag`](@ref). Half of the drag of a
 line belongs to each of its ends: the first half segment of the tether counts for the KCU. Zero without apparent wind.
 """
-function drag_coeffs(s::SingleLineKite)
-    (; sam) = s
-    force = dynamic_force(sam)
-    force > 0 || return (; wing = 0.0, tether = 0.0, bridle = 0.0, kcu = 0.0)
-    (; kcu) = s.parts
-    (; segments, tethers) = sam.definition
-    on_tether = Set(i for k in only(tethers).segments for i in segments[k].points if i != kcu)
-    return (; wing = compute_drag(sam) / force, tether = point_drag(in(on_tether), sam) / force,
-            bridle = point_drag(i -> i != kcu && !(i in on_tether) && !is_wing_node(sam, i), sam) / force,
-            kcu = point_drag(==(kcu), sam) / force)
-end
+drag_coeffs(s::SingleLineKite) = drag_coeffs(aero_forces(s.sam, s.parts.kcu).drags, dynamic_force(s.sam))
+drag_coeffs(drags, force) = map(drag -> force > 0 ? drag / force : 0.0, drags)
 
 """
     winch_force(s::SingleLineKite) -> Float64
