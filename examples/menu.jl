@@ -10,6 +10,7 @@ if dirname(Pkg.project().path) != @__DIR__
 end
 
 using REPL.TerminalMenus
+include("plot_log.jl")
 
 """Park the V3 kite. Leaves the kite `s` in the session."""
 parking() = include(joinpath(@__DIR__, "parking.jl"))
@@ -17,15 +18,23 @@ parking() = include(joinpath(@__DIR__, "parking.jl"))
 """Fly the V3 kite straight, and then steer with a step. Leaves the kite `s` in the session."""
 steering_step() = include(joinpath(@__DIR__, "steering_step.jl"))
 
-"""Plot the log of the last run of the `example`, or run it before if there is none. It uses a new Julia process, because
-GLMakie invalidates compiled code: the next simulation in this session would have to compile it again."""
+"""Plot the log of the last run of the `example`, or run it before if there is none."""
 function plot_example(example)
     name = string(nameof(example))
     isfile(joinpath(dirname(@__DIR__), "output", "$name.arrow")) || example()
-    command = `$(Base.julia_cmd()) --startup-file=no --project=$(@__DIR__) $(joinpath(@__DIR__, "plot_log.jl")) $name`
-    # do not wait: the process runs as long as the window is open
-    run(pipeline(detach(command); stdin = devnull, stdout = devnull, stderr); wait = false)
-    println("The plot opens in its own window in a few seconds.")
+    try
+        plot_log(name)
+    catch exception
+        exception isa ErrorException || rethrow()
+        println("Cannot plot: ", exception.msg)  # for example without the environment of the plot process
+    end
+    return nothing
+end
+
+"""Install the packages of the plot process, or update them."""
+function install_plots()
+    println("This takes several minutes.\n")
+    install_worker()
     return nothing
 end
 
@@ -33,7 +42,8 @@ function example_menu()
     entries = ["parking:            park the V3 kite for 60 s" => parking,
                "steering_step:      fly the V3 kite straight, and then steer with a step" => steering_step,
                "plot_parking:       plot the last run of parking" => () -> plot_example(parking),
-               "plot_steering_step: plot the last run of steering_step" => () -> plot_example(steering_step)]
+               "plot_steering_step: plot the last run of steering_step" => () -> plot_example(steering_step),
+               "install_plots:      install what the plots need, once for each version of Julia" => install_plots]
     menu = RadioMenu([first.(entries); "quit"])
     while true
         choice = request("\nChoose what to run, or `q` to quit:", menu)
