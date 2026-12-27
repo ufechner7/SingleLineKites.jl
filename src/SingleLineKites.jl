@@ -25,7 +25,7 @@ using YAML: YAML
 export SingleLineKite, KiteConfig, KiteComponents, KiteActuation
 export pos_kite, calc_height, calc_elevation, calc_azimuth, calc_azimuth_east, calc_azimuth_north, upwind_dir
 export calc_heading, calc_course, calc_orient_quat, orient_euler, kite_ref_frame, v_wind_kite
-export lift_drag, cl_cd, total_drag, winch_force, tether_length, unstretched_length, reel_out_speed, drum_params
+export lift_drag, cl_cd, drag_coeffs, total_drag, winch_force, tether_length, unstretched_length, reel_out_speed, drum_params
 export spring_forces
 
 include("settings.jl")

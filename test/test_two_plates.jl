@@ -63,6 +63,11 @@ using SingleLineKites: step!
         cl, cd = cl_cd(s)
         @test cl / cd ≈ lift / drag
         @test 0.1 < cl < 2
+        coeffs = drag_coeffs(s)
+        @test coeffs.wing ≈ cd
+        @test sum(coeffs) ≈ total * cd / drag
+        @test all(>(0), coeffs)
+        @test [state.var_01, state.var_09, state.var_10, state.var_11] ≈ collect(coeffs) rtol = 1e-6
         @test v_wind_kite(s) == s.set.wind_vec
         x, y, z = kite_ref_frame(s)
         @test [y[2] * z[3] - y[3] * z[2], y[3] * z[1] - y[1] * z[3], y[1] * z[2] - y[2] * z[1]] ≈ x

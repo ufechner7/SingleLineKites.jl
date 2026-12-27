@@ -9,4 +9,6 @@
 - Add `SingleLineKite`, which loads a kite from data files, `step!`, and functions that read its state. A new file
   `kite_settings` names the KCU and the tapes of a kite and gives their lengths. The kite starts from the position in
   its geometry file; settling, turbulence and the V3 kite follow later.
+- Add `drag_coeffs`, the separate drag coefficients of the wing, the tether, the bridle and the KCU, which `step!` also logs.
+  Unlike in V3Kite.jl, the drag of the KCU is not also counted for the tether.
 - Replace the dependency Parameters by Rotations.
