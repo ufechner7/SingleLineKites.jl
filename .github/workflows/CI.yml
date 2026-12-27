@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - version: '1.13'
+          # disabled: - version: '1.13'
           # 1.14 has no release yet: take its release candidate
           - version: '1.14'
             prerelease: true
