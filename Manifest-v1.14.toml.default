@@ -4,7 +4,7 @@ environment_id = "8fb11811-b54a-4904-ac56-dae816e2b26e"
 environment_name = "SingleLineKites"
 julia_version = "1.14.0-rc1"
 manifest_format = "2.2"
-project_hash = "e9e8c48ca3dae34d998c3d43edfe5d2fea4603fe"
+project_hash = "1287e0c8747aaeb557093993603ce9052fb6f0eb"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]

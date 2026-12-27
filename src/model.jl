@@ -63,6 +63,7 @@ function load_kite(system_yaml; rel_depower = nothing)
 
     definition, transforms = load_authoring(project_entry(project, "structural_geometry"); name = config.name, set)
     parts = KiteParts(config, definition)
+    set.kcu_mass > 0 && (definition.points[parts.kcu].extra_mass = set.kcu_mass)
     foreach(((k, len),) -> definition.segments[k].rest_length = len, tape_lengths(config, parts, rel_depower, 0.0))
     return (; project, set, config, parts, rel_depower, definition, transforms)
 end
