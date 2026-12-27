@@ -2,7 +2,7 @@
 
 julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "f9d4c6739ccf80c82450601a4655f036aa63c29a"
+project_hash = "bc3cf361ac4179b6521d84f73927dd884872a57d"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -27,7 +27,7 @@ version = "0.5.4"
 [[deps.AWESolvers]]
 deps = ["FunctionWrappers", "KiteGeometry", "KiteUtils", "LinearSolve", "ModelingToolkit", "OrdinaryDiffEqBDF", "PrecompileTools", "SIMD", "SciMLBase", "SparseArrays", "SymbolicIndexingInterface", "Symbolics", "VortexStepMethod"]
 git-tree-sha1 = "d760fd853368b15ff3b0bcbff0431c89d590cd58"
-repo-rev = "ec390efef3d72e7ec8d7f7136b56ba52c96d4750"
+repo-rev = "6f30ae02ffe70e3d0317611d31c12f12f0d81573"
 repo-subdir = "lib/AWESolvers"
 repo-url = "https://github.com/ufechner7/SymbolicAWEModels2.jl"
 uuid = "d190181b-72f0-4db7-9fad-ca25be055eec"
@@ -2478,8 +2478,8 @@ version = "7.10.1+0"
 
 [[deps.SymbolicAWEModels2]]
 deps = ["AWESolvers", "ForwardDiff", "KLU", "KiteGeometry", "KiteUtils", "LinearAlgebra", "LinearSolve", "ModelingToolkit", "OrdinaryDiffEqBDF", "OrdinaryDiffEqCore", "OrdinaryDiffEqRosenbrock", "PrecompileTools", "SIMD", "SciMLBase", "SparseArrays", "StaticArrays", "SymbolicIndexingInterface", "Symbolics", "VortexStepMethod", "YAML"]
-git-tree-sha1 = "53308219760035af7542e098036c8627f2b1e465"
-repo-rev = "ec390efef3d72e7ec8d7f7136b56ba52c96d4750"
+git-tree-sha1 = "8b4752a1a0965be4f8bec9333e61e620c9b473f2"
+repo-rev = "6f30ae02ffe70e3d0317611d31c12f12f0d81573"
 repo-url = "https://github.com/ufechner7/SymbolicAWEModels2.jl"
 uuid = "67ba791c-7b7e-4b8d-8a4d-4d4310d1fb4d"
 version = "0.1.0"
