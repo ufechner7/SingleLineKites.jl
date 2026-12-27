@@ -15,6 +15,7 @@ using KiteUtils: calc_course, calc_elevation, calc_heading, fromENU2NED, init!, 
 using KiteUtils: quat2euler, rot, rot3d, save_log
 using KiteUtils: update_sys_state!, wind_vec_from_angles, wrap2pi
 using LinearAlgebra: dot, norm
+using PrecompileTools: @compile_workload
 using Rotations: Rotations, QuatRotation
 using StaticArrays: SVector
 using SymbolicAWEModels2: SymbolicAWEModels2, ContinuousAero, KiteGeometry, SymbolicAWEModel, SystemDefinition
@@ -36,8 +37,6 @@ include("model.jl")
 include("sim_helpers.jl")
 include("settling.jl")
 include("interface.jl")
-
-# precompile.jl is an unchanged copy from V3Kite.jl, pull request 87 (commit 801efcf), written for SymbolicAWEModels.jl. It is
-# not loaded yet.
+include("precompile.jl")
 
 end # module SingleLineKites

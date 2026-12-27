@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.0 (unreleased)
 
 - Create the package from parts of V3Kite.jl, pull request 87 at commit `801efcf`, with
   SymbolicAWEModels2.jl instead of SymbolicAWEModels.jl.
@@ -23,4 +23,6 @@
 - Add turbulence, with `use_turbulence` of `init` or of the settings.
 - Fix `v_wind_kite`, which was an error with a wind that changes with the height.
 - Remove the copied files of V3Kite.jl that are replaced or not needed.
-- Replace the dependency Parameters by Rotations.
+- Add the examples `parking.jl`, `steering_step.jl` and `plot_log.jl`, and a guide in the README to add another kite.
+- Precompile the simulation of the kite with two plates. This makes the first `init` of a session more than two times faster.
+- Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.

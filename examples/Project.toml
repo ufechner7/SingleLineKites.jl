@@ -1,4 +1,5 @@
 [deps]
+DiscretePIDs = "c1363496-6848-4723-8758-079b737f6baf"
 GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
 KiteUtils = "90980105-b163-44e5-ba9f-8b1c83bb0533"
 Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
@@ -9,5 +10,6 @@ WinchControllers = "9e74470a-8ab1-4f32-b878-f32ebd236ea2"
 SingleLineKites = {path = ".."}
 
 [compat]
+DiscretePIDs = "1"
 GLMakie = "0.13"
 WinchControllers = "0.6.6"
