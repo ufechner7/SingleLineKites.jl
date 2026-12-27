@@ -29,5 +29,6 @@
   with the flight condition `data/v3/system_reelout.yaml`. The largest compression force is logged in `var_02`, because
   `var_01` is the drag coefficient of the wing here.
 - Use the `kcu_mass` of the settings, if it is not zero, instead of the mass of the KCU in the geometry file.
+- Calculate the drag of all parts at once in `step!`, `lift_drag`, `total_drag` and `drag_coeffs`, which takes much less time.
 - Precompile the simulation of the kite with two plates. This makes the first `init` of a session more than two times faster.
 - Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.

@@ -12,57 +12,52 @@ const LD_CD_MIN = 0.01
 
 wing_value(sam, quantity) = run_value(sam, :wings, 1, quantity)
 
-"""The direction of the apparent wind in the frame of the wing, zero if there is none."""
-function wind_direction_b(sam)
-    va_b = wing_value(sam, :va_b)
+"""The point `i` of the `definition` belongs to the wing, because a station has it."""
+is_wing_node(definition, i) = any(station -> i in station.points, definition.spanwise_stations)
+
+"""
+    aero_forces(sam, kcu) -> (; lift, drags = (; wing, tether, bridle, kcu))
+
+The lift of the wing, the force of its panels across the apparent wind, and the drag of the parts of the kite along the apparent
+wind of the wing [N]. The drag of the wing is that of its panels and of its points. Each other point counts for one part, and
+half of the drag of a line belongs to each of its ends. `kcu` is the point of the KCU. All are zero without apparent wind.
+"""
+function aero_forces(sam, kcu)
+    va_b, force = wing_value(sam, :va_b), wing_value(sam, :aero_force_b)
     v_app = norm(va_b)
-    return v_app < 1e-6 ? zero(va_b) : va_b / v_app
+    v_app < 1e-6 && return (; lift = 0.0, drags = (; wing = 0.0, tether = 0.0, bridle = 0.0, kcu = 0.0))
+    direction_b = va_b / v_app
+    panel_drag = dot(force, direction_b)
+    direction = wing_value(sam, :R_b_to_w) * direction_b
+    # The `:drag_force` of all points at once: `run_value` calculates the loads of the whole kite to return that of one point.
+    point_drags = SymbolicAWEModels2.point_loads!(sam).drags
+    (; definition) = sam
+    (; segments, tethers) = definition
+    on_tether = Set(i for k in only(tethers).segments for i in segments[k].points)
+    wing, tether, bridle, kcu_drag = panel_drag, 0.0, 0.0, 0.0
+    for (i, point_drag) in enumerate(point_drags)
+        drag = dot(point_drag, direction)
+        if i == kcu
+            kcu_drag += drag
+        elseif i in on_tether
+            tether += drag
+        elseif is_wing_node(definition, i)
+            wing += drag
+        else
+            bridle += drag
+        end
+    end
+    return (; lift = norm(force - panel_drag * direction_b), drags = (; wing, tether, bridle, kcu = kcu_drag))
 end
-
-"""The air drag of the points for which `is_part(i)` is true, along the apparent wind of the wing [N]."""
-function point_drag(is_part, sam)
-    direction = wing_value(sam, :R_b_to_w) * wind_direction_b(sam)
-    return sum((dot(run_value(sam, :points, i, :drag_force), direction) for i in eachindex(sam.definition.points)
-                if is_part(i)); init = 0.0)
-end
-is_wing_node(sam, i) = run_value(sam, :points, i, :is_wing_node)
-
-"""
-    compute_drag(sam) -> Float64
-
-The drag of the wing [N]: that of its panels and of its points.
-"""
-compute_drag(sam) = dot(wing_value(sam, :aero_force_b), wind_direction_b(sam)) + point_drag(i -> is_wing_node(sam, i), sam)
-
-"""
-    compute_lift(sam) -> Float64
-
-The lift of the wing [N], the force of its panels across the apparent wind.
-"""
-function compute_lift(sam)
-    force, direction = wing_value(sam, :aero_force_b), wind_direction_b(sam)
-    iszero(direction) && return 0.0
-    return norm(force - dot(force, direction) * direction)
-end
-
-"""
-    compute_tether_drag(sam) -> Float64
-
-The drag of the tether, the bridle and the KCU along the apparent wind of the wing [N].
-"""
-compute_tether_drag(sam) = point_drag(i -> !is_wing_node(sam, i), sam)
 
 """The dynamic pressure of the apparent wind times the projected area of the wing [N]."""
 dynamic_force(sam) = RHO_SL / 2 * norm(wing_value(sam, :va_b))^2 *
                      VortexStepMethod.calculate_projected_area(only(sam.aero).vsm_wing)
 
 """
-    drag_floor(sam; cd_min = LD_CD_MIN) -> Float64
+    drag_floor(dynamic_force; cd_min = LD_CD_MIN) -> Float64
 
-The smallest drag [N] for which the ratio of lift and drag means something. The drag is the part of a force along the wind,
-so it can pass zero, where the ratio would have a spike. `Inf` without apparent wind.
+The smallest drag [N] for which the ratio of lift and drag means something, for the [`dynamic_force`](@ref) of the wing. The
+drag is the part of a force along the wind, so it can pass zero, where the ratio would have a spike. `Inf` without apparent wind.
 """
-function drag_floor(sam; cd_min = LD_CD_MIN)
-    force = dynamic_force(sam)
-    return force > 0 ? cd_min * force : Inf
-end
+drag_floor(dynamic_force; cd_min = LD_CD_MIN) = dynamic_force > 0 ? cd_min * dynamic_force : Inf
