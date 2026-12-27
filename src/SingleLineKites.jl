@@ -10,8 +10,9 @@ module SingleLineKites
 
 using SymbolicAWEModels2: SymbolicAWEModels2
 
-# The other files in this folder are unchanged copies from V3Kite.jl, written for
-# SymbolicAWEModels.jl. They are not loaded. Each one is included here once it is ported
-# to SymbolicAWEModels2.jl; SurfplanAdapter.jl is kept only for `apply_bridle_material!`.
+# The other files in this folder are unchanged copies from V3Kite.jl, pull request 87
+# (commit 801efcf), written for the main branch of SymbolicAWEModels.jl. They are not
+# loaded. Each one is included here once it is ported to SymbolicAWEModels2.jl;
+# SurfplanAdapter.jl is kept only for `apply_bridle_material!`.
 
 end # module SingleLineKites
