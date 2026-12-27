@@ -5,8 +5,9 @@ control unit below the bridle. It is built on
 [SymbolicAWEModels2.jl](https://github.com/ufechner7/SymbolicAWEModels2.jl) and started
 as a copy of the plant of [V3Kite.jl](https://github.com/OpenSourceAWE/V3Kite.jl).
 
-> **Status:** early development. The package can fly the small test kite in `data/2plate`,
-> without settling it first. The V3 kite cannot be loaded yet. The [plan](https://github.com/ufechner7/Plans/blob/main/SingleLineKites/PlanSingleLineKites.md)
+> **Status:** early development. The package can fly the small test kite in `data/2plate`
+> and the V3 kite in `data/v3`. It cannot settle a kite yet, so a flight starts from the shape and the position in the
+> geometry file. The [plan](https://github.com/ufechner7/Plans/blob/main/SingleLineKites/PlanSingleLineKites.md)
 > lists the steps.
 
 ## Requirements

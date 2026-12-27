@@ -1,7 +1,6 @@
-# v3kite.jl on the particle lattice. A KiteUtils project file: a section of
-# pointers, each choosable on its own, so two examples share the files they
-# agree on and differ only where they have to. The beam variant of this run is
-# system_beam.yaml, which differs in two lines.
+# The V3 kite with a wing of points and springs. A KiteUtils project file: a
+# section of pointers, each choosable on its own, so two projects can share the
+# files they agree on and differ only where they have to.
 system:
   sim_settings: "sim_settings_v3kite.yaml"
   structural_geometry: "struc_geometry.yaml"
