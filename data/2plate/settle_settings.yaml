@@ -1,0 +1,9 @@
+# How the kite with two plates is settled
+settle_settings:
+  num_steps: 40                         # number of steps
+  dt: 0.05                              # [s] duration of a step
+  decay_steps: 30                       # steps until the damping has decayed to that of the geometry file
+  body_start_damping: [0.0, 0.0, 40.0]  # [1/s] body_frame_damping at the start, along the axes of the wing
+  start_depower_offset: 0.1             # the depower starts higher by this and goes to its final value
+  heading_gain: 0.05                    # change of the heading for each step per deviation
+  min_damping_per_stiffness: 0.0015     # [s] least one of the tether and the bridle if `init` gets a value for it

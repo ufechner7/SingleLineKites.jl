@@ -13,6 +13,7 @@ using SingleLineKites
     include("test_data.jl")
     include("test_settings.jl")
     include("test_two_plates.jl")
+    include("test_settling.jl")
     include("test_reference.jl")
 end
 nothing

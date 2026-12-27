@@ -8,7 +8,7 @@ if dirname(Pkg.project().path) == dirname(@__DIR__)
     Pkg.activate(@__DIR__)
 end
 
-using KiteUtils: KiteUtils, load_log
+using KiteUtils: KiteUtils, SysState, load_log
 using SingleLineKites, SymbolicAWEModels2, Test
 using SingleLineKites: length_to_depower, lengths_to_steering, step!
 
@@ -48,5 +48,48 @@ using SingleLineKites: length_to_depower, lengths_to_steering, step!
     @test maximum(force_errors) < 0.01
     @test maximum(heading_errors) < 1e-3
     @test rad2deg(calc_heading(s)) > 100  # it has turned a lot
+end
+
+@testset "the V3 kite settles as in V3Kite.jl" begin
+    folder = joinpath(@__DIR__, "reference")
+    project = joinpath(pkgdir(SingleLineKites), "data", "v3", "system_psm.yaml")
+    cache_path = mktempdir()
+    # the conditions of the reference, which are those of the settings
+    s = init(15.4, 250.0; system_yaml = project, cache_path, sim_time = 80)
+    (; sam) = s
+    state = only(load_log("v3_start"; path = folder).syslog)
+    distances = [hypot((run_value(sam, :points, i, :pos_w) - [state.X[i], state.Y[i], state.Z[i]])...)
+                 for i in eachindex(sam.definition.points)]
+    @info "settled, compared with V3Kite.jl" position_mm = 1000maximum(distances) winch_force = winch_force(s) reference = state.winch_force[1]
+    @test maximum(distances) < 0.02      # [m]
+    @test winch_force(s) ≈ state.winch_force[1] rtol = 0.005
+    @test calc_heading(s) ≈ state.heading atol = deg2rad(0.02)
+    @test unstretched_length(s) ≈ 250
+
+    @testset "parked" begin
+        s.set.solver, s.set.abs_tol, s.set.rel_tol = "dnordsieckbdf_schur", 1e-6, 1e-6
+        only(sam.definition.winches).model.brake = 1.0
+        start = SysState(sam; precision = Float64)
+        init!(sam; prn = false)
+        update_from_sysstate!(sam, start)
+        # the controller of the reference, see record_v3kite.jl
+        wing(quantity) = run_value(sam, :wings, 1, quantity)
+        values = map(1:s.steps) do _
+            heading, rate = calc_heading(s), s.sys_state.heading_rate
+            gain = 1.1 * 13.1 / max(hypot(wing(:va_b)...), 5)
+            step!(s; rel_depower = 0.3, rel_steering = clamp(-gain * (heading + 0.15rate), -0.175, 0.175))
+            [wing(:elevation), wing(:azimuth), calc_heading(s), winch_force(s), /(lift_drag(s)...)]
+        end
+        # the mean over one period of the slow oscillation, as in the reference, but after 80 s instead of 180 s
+        values = values[(end - round(Int, 33 / s.dt) + 1):end]
+        elevation, azimuth, heading, force, lift_over_drag = sum(values) / length(values)
+        parked = KiteUtils.Arrow.Table(joinpath(folder, "v3_parked.arrow"))
+        reference(name) = parked.mean[findfirst(==(name), parked.name)]
+        @test elevation ≈ reference("elevation") atol = deg2rad(0.02)
+        @test azimuth ≈ reference("azimuth") atol = deg2rad(0.01)
+        @test heading ≈ reference("heading") atol = deg2rad(0.005)
+        @test force ≈ reference("winch_force") rtol = 0.01
+        @test lift_over_drag ≈ reference("lift_over_drag") rtol = 0.001
+    end
 end
 nothing
