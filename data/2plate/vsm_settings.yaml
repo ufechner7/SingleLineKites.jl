@@ -44,7 +44,8 @@ condition:
 wings:
     - name: V3_Kite                    # Wing identifier for output labeling
       n_panels: 10                     # Total number of panels along wingspan
-      spanwise_panel_distribution: SPLIT_PROVIDED    # Panel spacing algorithm
+      spanwise_panel_distribution: BILLOWING    # Panel spacing algorithm, the only one of ContinuousAero
+      billowing_percentage: 0          # the forces of a billowing canopy are not symmetric
       spanwise_direction: [0.0, 1.0, 0.0]   # Unit vector defining wingspan direction
       remove_nan: true                 # Remove NaN values from polar data
 

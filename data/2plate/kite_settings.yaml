@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Uwe Fechner
+# SPDX-License-Identifier: MPL-2.0
+
+# The parts of the kite with two plates, and the lengths of its tapes. It has no depower tape.
+kite_settings:
+  name: 2plate
+  components:                           # name or index in the structural geometry
+    kcu: kcu                            # point
+    steering_left: kcu_steering_left    # segment
+    steering_right: kcu_steering_right  # segment
+    depower: null                       # segment
+  actuation:
+    steering_l0: 0.7071067811865476     # [m] as in the geometry
+    steering_gain: 0.2                  # [m] change per side at |rel_steering| = 1

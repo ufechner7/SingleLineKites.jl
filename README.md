@@ -5,8 +5,8 @@ control unit below the bridle. It is built on
 [SymbolicAWEModels2.jl](https://github.com/ufechner7/SymbolicAWEModels2.jl) and started
 as a copy of the plant of [V3Kite.jl](https://github.com/OpenSourceAWE/V3Kite.jl).
 
-> **Status:** early development. The package can be installed, but cannot simulate a kite
-> yet. The [plan](https://github.com/ufechner7/Plans/blob/main/SingleLineKites/PlanSingleLineKites.md)
+> **Status:** early development. The package can fly the small test kite in `data/2plate`,
+> without settling it first. The V3 kite cannot be loaded yet. The [plan](https://github.com/ufechner7/Plans/blob/main/SingleLineKites/PlanSingleLineKites.md)
 > lists the steps.
 
 ## Requirements
@@ -28,6 +28,21 @@ From the root folder of the repository:
 `./bin/install -i` asks what to install, and can also add Revise. SymbolicAWEModels2.jl
 is not registered. The commit that is used is in the section `[sources]` of
 `Project.toml`.
+
+## First flight
+
+In the Julia session:
+
+```julia
+using SingleLineKites
+kite = SingleLineKite("data/2plate/system.yaml"; sim_time = 2)
+for _ in 1:kite.steps
+    SingleLineKites.step!(kite; rel_steering = 0.5)
+end
+rad2deg(calc_heading(kite)), winch_force(kite)
+```
+
+Without a controller, this kite turns back and dives after about 3 s.
 
 ## Tests
 

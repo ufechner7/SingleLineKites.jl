@@ -4,3 +4,4 @@ system:
     structural_geometry: "particle_structural_geometry.yaml"
     aero_geometry: "aero_geometry.yaml"
     vsm_settings: "vsm_settings.yaml"
+    kite_settings: "kite_settings.yaml"
