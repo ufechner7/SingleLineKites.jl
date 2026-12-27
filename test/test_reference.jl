@@ -4,7 +4,7 @@
 # The V3 kite must fly as in V3Kite.jl: the same start and the same lengths of the tapes, see reference/README.md.
 
 using Pkg
-if dirname(Pkg.project().path) == dirname(@__DIR__)
+if dirname(Pkg.project().path) in (dirname(@__DIR__), joinpath(dirname(@__DIR__), "examples"))  # examples: after the menu
     Pkg.activate(@__DIR__)
 end
 

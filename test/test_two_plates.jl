@@ -4,7 +4,7 @@
 # The kite with two plates: load it, step it, and read its state.
 
 using Pkg
-if dirname(Pkg.project().path) == dirname(@__DIR__)
+if dirname(Pkg.project().path) in (dirname(@__DIR__), joinpath(dirname(@__DIR__), "examples"))  # examples: after the menu
     Pkg.activate(@__DIR__)
 end
 

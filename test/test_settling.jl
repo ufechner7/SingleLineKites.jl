@@ -4,7 +4,7 @@
 # Settle the kite with two plates, save and load its state, and fly it with a warm-up and with turbulence.
 
 using Pkg
-if dirname(Pkg.project().path) == dirname(@__DIR__)
+if dirname(Pkg.project().path) in (dirname(@__DIR__), joinpath(dirname(@__DIR__), "examples"))  # examples: after the menu
     Pkg.activate(@__DIR__)
 end
 

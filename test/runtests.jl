@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 using Pkg
-if dirname(Pkg.project().path) == dirname(@__DIR__)
+if dirname(Pkg.project().path) in (dirname(@__DIR__), joinpath(dirname(@__DIR__), "examples"))  # examples: after the menu
     Pkg.activate(@__DIR__)
 end
 
