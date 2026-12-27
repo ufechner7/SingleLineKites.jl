@@ -4,7 +4,7 @@ environment_id = "8fb11811-b54a-4904-ac56-dae816e2b26e"
 environment_name = "SingleLineKites"
 julia_version = "1.14.0-rc1"
 manifest_format = "2.2"
-project_hash = "0682d34472d079318f9d434ced273b6b494264ec"
+project_hash = "5f081e44b4b36bf52c40117753cd8b9e58e8ff28"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -4030,7 +4030,7 @@ version = "0.9.6"
     edition = "1.13"
 
 [[deps.SingleLineKites]]
-deps = ["AWESolvers", "AtmosphericModels", "KitePodModels", "KiteUtils", "LinearAlgebra", "Rotations", "StaticArrays", "SymbolicAWEModels2", "VortexStepMethod", "YAML"]
+deps = ["AWESolvers", "AtmosphericModels", "KitePodModels", "KiteUtils", "LinearAlgebra", "PrecompileTools", "Rotations", "StaticArrays", "SymbolicAWEModels2", "VortexStepMethod", "YAML"]
 path = "."
 uuid = "8fb11811-b54a-4904-ac56-dae816e2b26e"
 version = "0.1.0"
