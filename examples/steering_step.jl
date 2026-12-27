@@ -15,6 +15,7 @@ using KiteUtils: save_log
 using SingleLineKites
 using SingleLineKites: step!
 include("controllers.jl")
+include("gui_settings.jl")
 
 v_wind = 15.4           # at the reference height [m/s]
 l_tether = 250.0        # [m]
@@ -24,7 +25,8 @@ step_time = 5.0         # [s]
 sim_time = 8.0          # [s]
 
 project = joinpath(pkgdir(SingleLineKites), "data", "v3", "system_psm.yaml")
-s = init(v_wind, l_tether; system_yaml = project, depower_setpoint = rel_depower, sim_time)
+s = init(v_wind, l_tether; system_yaml = project, depower_setpoint = rel_depower, sim_time,
+         solver = gui_setting("solver"))
 heading_controller, winch = HeadingController(s.dt), winch_controller(s)
 for i in 1:s.steps
     rel_steering = i * s.dt <= step_time ? rel_steering!(heading_controller, s, 0.0) : steering

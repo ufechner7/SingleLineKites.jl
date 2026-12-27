@@ -65,7 +65,7 @@ end
 """
     init(v_wind_gnd, l_tether; system_yaml, elevation = nothing, upwind_dir = -π / 2, depower_setpoint = nothing, dt = nothing,
          sim_time = nothing, body_start_damping = nothing, body_sim_damping = nothing, damping_per_stiffness = nothing,
-         use_turbulence = nothing, warmup_time = 0.0, warmup_torque = nothing, cache_path = nothing,
+         use_turbulence = nothing, solver = nothing, warmup_time = 0.0, warmup_torque = nothing, cache_path = nothing,
          remake_settled_state = false) -> SingleLineKite
 
 The settled kite of the project file `system_yaml`, ready for [`step!`](@ref SingleLineKites.step!), with its winch not braked.
@@ -89,12 +89,15 @@ time that the files of the kite and the arguments are the same. `remake_settled_
 `use_turbulence` is the relative turbulence, 0 for none and by default that of the settings. The first time, creating the wind
 field takes about a minute, and its file has about 0.6 GB with the default grid. The kite is settled without turbulence.
 
+`solver` is the name of the solver, by default that of the settings: `"fbdf"`, `"rodas5p"` or `"dnordsieckbdf"`, each also
+with `_schur` appended. All solvers use the same settled state, that of the solver with which the kite was settled first.
+
 `warmup_time` [s] and `warmup_torque` are the arguments of [`warmup!`](@ref), which is called if the time is not 0.
 """
 function init(v_wind_gnd, l_tether; system_yaml, elevation = nothing, upwind_dir = -π / 2, depower_setpoint = nothing,
               dt = nothing, sim_time = nothing, body_start_damping = nothing, body_sim_damping = nothing,
-              damping_per_stiffness = nothing, use_turbulence = nothing, warmup_time = 0.0, warmup_torque = nothing,
-              cache_path = nothing, remake_settled_state = false)
+              damping_per_stiffness = nothing, use_turbulence = nothing, solver = nothing, warmup_time = 0.0,
+              warmup_torque = nothing, cache_path = nothing, remake_settled_state = false)
     kite = load_kite(system_yaml; rel_depower = depower_setpoint)
     (; project, set, definition, transforms, rel_depower) = kite
     settle = SettleConfig(project_entry(project, "settle_settings"))
@@ -107,6 +110,7 @@ function init(v_wind_gnd, l_tether; system_yaml, elevation = nothing, upwind_dir
                                 "$project are used if it is not an argument")
     set_wind!(set, v_wind_gnd, upwind_dir)
     use_turbulence === nothing || (set.use_turbulence = use_turbulence)
+    solver === nothing || (set.solver = solver)
 
     if body_sim_damping !== nothing
         body_sim_damping = damping_vector(body_sim_damping, "body_sim_damping")

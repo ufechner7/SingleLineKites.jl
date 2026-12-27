@@ -32,6 +32,18 @@ using SingleLineKites: fnv1a, settled_state_name, step!
         return joinpath(path, "system.yaml")
     end
 
+    @testset "solver" begin
+        states = mktempdir()
+        settled(; cache_path = states)
+        file = joinpath(states, only(readdir(states)))
+        saved = mtime(file)
+        s = settled(; solver = "dnordsieckbdf_schur", cache_path = states)
+        @test mtime(file) == saved && length(readdir(states)) == 1  # the same settled state
+        @test s.set.solver == "dnordsieckbdf_schur"
+        @test nameof(typeof(s.sam.integrator.alg)) == :DNordsieckBDF
+        @test_throws "unknown solver" settled(; solver = "euler", cache_path = mktempdir())
+    end
+
     @testset "saved state" begin
         s = settled()
         file = joinpath(cache_path, only(readdir(cache_path)))

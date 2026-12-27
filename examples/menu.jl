@@ -11,6 +11,7 @@ end
 
 using REPL.TerminalMenus
 include("plot_log.jl")
+include("gui_settings.jl")
 
 """Park the V3 kite. Leaves the kite `s` in the session."""
 parking() = include(joinpath(@__DIR__, "parking.jl"))
@@ -54,8 +55,28 @@ function install_plots()
     return nothing
 end
 
+"""Let the user select one of `options` for the setting `key` in data/gui.yml."""
+function select_setting(key, options)
+    current = gui_setting(key)
+    menu = RadioMenu([options; "cancel"])
+    cursor = something(findfirst(==(current), options), 1)
+    choice = request("Select $key (current: $current):", menu; cursor)
+    if choice in eachindex(options)
+        set_gui_setting(key, options[choice])
+        println("$key is now $(options[choice]).")
+    else  # cancel, or -1 for `q`
+        println("$key is still $current.")
+    end
+    return nothing
+end
+
+"""Select the solver of all examples."""
+select_solver() =
+    select_setting("solver", ["fbdf", "fbdf_schur", "rodas5p", "rodas5p_schur", "dnordsieckbdf", "dnordsieckbdf_schur"])
+
 function example_menu()
-    entries = ["parking:                   park the V3 kite for 60 s" => parking,
+    entries = ["select_solver:             select the solver of all examples" => select_solver,
+               "parking:                   park the V3 kite for 60 s" => parking,
                "steering_step:             fly the V3 kite straight, and then steer with a step" => steering_step,
                "simple_parking:            park the V3 kite for 10 s with a constant steering" => () -> run_simple("simple_parking"),
                "simple_auto_parking:       park the V3 kite for 60 s with a heading controller" => () -> run_simple("simple_auto_parking"),

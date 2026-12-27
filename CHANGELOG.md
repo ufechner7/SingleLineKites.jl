@@ -34,3 +34,5 @@
   With the change above, a step of `simple_sinus.jl` takes 1.2 ms instead of 4.4 ms.
 - Precompile the simulation of the kite with two plates. This makes the first `init` of a session more than two times faster.
 - Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.
+- Add the argument `solver` of `init`, and the menu entry `select_solver`, which saves the solver of the examples in
+  `data/gui.yml`. All solvers use the same settled state.

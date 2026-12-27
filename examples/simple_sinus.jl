@@ -41,6 +41,7 @@ using Statistics
 using Printf
 include(joinpath(@__DIR__, "controllers.jl"))  # winch_torque!
 include(joinpath(@__DIR__, "log_tools.jl"))    # ripple metrics
+include(joinpath(@__DIR__, "gui_settings.jl")) # gui_setting
 
 @info "simple_sinus.jl: sinusoidal heading tracking of the V3 kite via the init/step! interface."
 
@@ -91,7 +92,7 @@ DAMPING_PER_STIFFNESS = 0.002  # Damping per stiffness of tether and bridles [s]
 s = init(V_WIND, TETHER_LENGTH; body_start_damping = BODY_START_DAMPING,
     damping_per_stiffness = DAMPING_PER_STIFFNESS,
     depower_setpoint = DEPOWER_SETPOINT, sim_time = SIM_TIME, dt = DT,
-    system_yaml = PROJECT)
+    system_yaml = PROJECT, solver = gui_setting("solver"))
 
 # Constant-length setpoint: the tether length just after settling.
 l0 = s.sys_state.l_tether[1]

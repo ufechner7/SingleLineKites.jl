@@ -76,6 +76,9 @@ install_worker()                 # once for each version of Julia
 plot_log("parking")
 ```
 
+The entry `select_solver` changes the solver of all examples. It is saved in `data/gui.yml`, which is created from
+`data/gui.yml.default` and not in git. All solvers start from the same settled state.
+
 ## Add your own kite
 
 The kite must fly on one tether from its kite control unit (KCU) to one winch. Its wing is made of points and springs, and it

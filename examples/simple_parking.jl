@@ -42,6 +42,7 @@ using KiteUtils: save_log
 using Printf: @printf, @sprintf
 include(joinpath(@__DIR__, "controllers.jl"))  # winch_torque!
 include(joinpath(@__DIR__, "log_tools.jl"))    # ripple metrics
+include(joinpath(@__DIR__, "gui_settings.jl")) # gui_setting
 
 @info "simple_parking.jl: parking the V3 kite via the init/step! interface."
 
@@ -71,7 +72,7 @@ s = init(V_WIND, TETHER_LENGTH; body_start_damping = BODY_START_DAMPING,
     body_sim_damping = BODY_SIM_DAMPING,
     damping_per_stiffness = DAMPING_PER_STIFFNESS,
     depower_setpoint = DEPOWER_SETPOINT, sim_time = SIM_TIME, dt = DT,
-    system_yaml = PROJECT)
+    system_yaml = PROJECT, solver = gui_setting("solver"))
 
 # `init` leaves the winch un-braked; brake it to park at constant tether length.
 set_run_value!(s.sam, :winches, 1, :brake, USE_BRAKE)
