@@ -30,5 +30,7 @@
   `var_01` is the drag coefficient of the wing here.
 - Use the `kcu_mass` of the settings, if it is not zero, instead of the mass of the KCU in the geometry file.
 - Calculate the drag of all parts at once in `step!`, `lift_drag`, `total_drag` and `drag_coeffs`, which takes much less time.
+- Update SymbolicAWEModels2.jl to commit `ec390ef`, which no longer collects the loads again after each change of the tape lengths.
+  With the change above, a step of `simple_sinus.jl` takes 1.2 ms instead of 4.4 ms.
 - Precompile the simulation of the kite with two plates. This makes the first `init` of a session more than two times faster.
 - Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.
