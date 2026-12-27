@@ -1,0 +1,9 @@
+[deps]
+KiteUtils = "90980105-b163-44e5-ba9f-8b1c83bb0533"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+SingleLineKites = "8fb11811-b54a-4904-ac56-dae816e2b26e"
+SymbolicAWEModels2 = "67ba791c-7b7e-4b8d-8a4d-4d4310d1fb4d"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+SingleLineKites = {path = ".."}

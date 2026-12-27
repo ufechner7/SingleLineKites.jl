@@ -1,0 +1,13 @@
+[deps]
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+KiteUtils = "90980105-b163-44e5-ba9f-8b1c83bb0533"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+SingleLineKites = "8fb11811-b54a-4904-ac56-dae816e2b26e"
+WinchControllers = "9e74470a-8ab1-4f32-b878-f32ebd236ea2"
+
+[sources]
+SingleLineKites = {path = ".."}
+
+[compat]
+GLMakie = "0.13"
+WinchControllers = "0.6.6"
