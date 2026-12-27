@@ -25,5 +25,9 @@
 - Remove the copied files of V3Kite.jl that are replaced or not needed.
 - Add the examples `parking.jl`, `steering_step.jl` and `plot_log.jl`, a `menu()` for them, and a guide in the
   README to add another kite. The plots use MakieControlPlotsClient.jl.
+- Add the examples `simple_parking.jl`, `simple_auto_parking.jl` and `simple_sinus.jl` of V3Kite.jl and their plot scripts,
+  with the flight condition `data/v3/system_reelout.yaml`. The largest compression force is logged in `var_02`, because
+  `var_01` is the drag coefficient of the wing here.
+- Use the `kcu_mass` of the settings, if it is not zero, instead of the mass of the KCU in the geometry file.
 - Precompile the simulation of the kite with two plates. This makes the first `init` of a session more than two times faster.
 - Add the dependency PrecompileTools, and replace the dependency Parameters by Rotations.

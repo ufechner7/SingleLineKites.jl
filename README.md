@@ -52,11 +52,17 @@ Use `?init`, `?warmup!` and `?SingleLineKites.step!` for the arguments, for exam
 
 ## Examples
 
-| Script                      | Content                                                                     |
-|:----------------------------|:----------------------------------------------------------------------------|
-| `examples/parking.jl`       | park the V3 kite with controllers for the heading and the tether length     |
-| `examples/steering_step.jl` | the V3 kite flies straight, and then turns after a step of the steering     |
-| `examples/plot_log.jl`      | plot the log of one of them                                                 |
+| Script                            | Content                                                                                                                  |
+|:----------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
+| `examples/parking.jl`             | park the V3 kite with controllers for the heading and the tether length                                                  |
+| `examples/steering_step.jl`       | the V3 kite flies straight, and then turns after a step of the steering                                                  |
+| `examples/plot_log.jl`            | plot the log of `parking.jl` or `steering_step.jl`                                                                       |
+| `examples/simple_parking.jl`      | park the V3 kite with a constant steering, and report the compression of the lines and the ripple of the angle of attack |
+| `examples/simple_auto_parking.jl` | the same with a controller for the heading                                                                               |
+| `examples/simple_sinus.jl`        | the heading of the V3 kite follows a sinusoidal setpoint                                                                 |
+
+The `simple_*.jl` scripts are copies of those of V3Kite.jl, with the flight condition of `data/v3/system_reelout.yaml`. Each one
+has a script to plot its log, for example `examples/simple_parking_plots.jl`.
 
 In the Julia session of `bin/run_julia`, type `menu()` to run them and to plot their logs. The plots use
 [MakieControlPlotsClient.jl](https://github.com/OpenSourceAWE/MakieControlPlots.jl/tree/main/lib/MakieControlPlotsClient).

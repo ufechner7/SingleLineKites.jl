@@ -1,9 +1,13 @@
 [deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 DiscretePIDs = "c1363496-6848-4723-8758-079b737f6baf"
 KiteUtils = "90980105-b163-44e5-ba9f-8b1c83bb0533"
+LaTeXStrings = "b964fa9f-0449-5b57-a5c2-d3ea65f4040f"
 MakieControlPlotsClient = "13712235-2858-4fd7-90aa-6c4df06e6049"
 Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 SingleLineKites = "8fb11811-b54a-4904-ac56-dae816e2b26e"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 WinchControllers = "9e74470a-8ab1-4f32-b878-f32ebd236ea2"
 
 [sources]
@@ -11,5 +15,6 @@ SingleLineKites = {path = ".."}
 
 [compat]
 DiscretePIDs = "1"
+LaTeXStrings = "1"
 MakieControlPlotsClient = "0.1"
 WinchControllers = "0.6.6"

@@ -22,13 +22,29 @@ steering_step() = include(joinpath(@__DIR__, "steering_step.jl"))
 function plot_example(example)
     name = string(nameof(example))
     isfile(joinpath(dirname(@__DIR__), "output", "$name.arrow")) || example()
+    show_plot(() -> plot_log(name))
+end
+
+function show_plot(plot)
     try
-        plot_log(name)
+        plot()
     catch exception
+        # an error in an included script is in a LoadError
+        exception isa LoadError && (exception = exception.error)
         exception isa ErrorException || rethrow()
         println("Cannot plot: ", exception.msg)  # for example without the environment of the plot process
     end
     return nothing
+end
+
+"""Run the example `name`, for example "simple_parking". Leaves the kite `s` in the session."""
+run_simple(name) = include(joinpath(@__DIR__, "$name.jl"))
+
+"""Plot the log of the last run of the example `name`, for example "simple_parking", or run it before if there is none."""
+function plot_simple(name)
+    log = replace(name, "simple" => "tmp") * ".arrow"
+    isfile(joinpath(dirname(@__DIR__), "output", log)) || run_simple(name)
+    show_plot(() -> include(joinpath(@__DIR__, "$(name)_plots.jl")))
 end
 
 """Install the packages of the plot process, or update them."""
@@ -39,12 +55,18 @@ function install_plots()
 end
 
 function example_menu()
-    entries = ["parking:            park the V3 kite for 60 s" => parking,
-               "steering_step:      fly the V3 kite straight, and then steer with a step" => steering_step,
-               "plot_parking:       plot the last run of parking" => () -> plot_example(parking),
-               "plot_steering_step: plot the last run of steering_step" => () -> plot_example(steering_step),
-               "install_plots:      install what the plots need, once for each version of Julia" => install_plots]
-    menu = RadioMenu([first.(entries); "quit"])
+    entries = ["parking:                   park the V3 kite for 60 s" => parking,
+               "steering_step:             fly the V3 kite straight, and then steer with a step" => steering_step,
+               "simple_parking:            park the V3 kite for 10 s with a constant steering" => () -> run_simple("simple_parking"),
+               "simple_auto_parking:       park the V3 kite for 60 s with a heading controller" => () -> run_simple("simple_auto_parking"),
+               "simple_sinus:              follow a sinusoidal heading for 120 s" => () -> run_simple("simple_sinus"),
+               "plot_parking:              plot the last run of parking" => () -> plot_example(parking),
+               "plot_steering_step:        plot the last run of steering_step" => () -> plot_example(steering_step),
+               "simple_parking_plots:      plot the last run of simple_parking" => () -> plot_simple("simple_parking"),
+               "simple_auto_parking_plots: plot the last run of simple_auto_parking" => () -> plot_simple("simple_auto_parking"),
+               "simple_sinus_plots:        plot the last run of simple_sinus" => () -> plot_simple("simple_sinus"),
+               "install_plots:             install what the plots need, once for each version of Julia" => install_plots]
+    menu = RadioMenu([first.(entries); "quit"]; pagesize = length(entries) + 1)
     while true
         choice = request("\nChoose what to run, or `q` to quit:", menu)
         choice in eachindex(entries) || break  # quit, or -1 for `q`

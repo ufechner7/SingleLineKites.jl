@@ -10,7 +10,7 @@ end
 
 using KiteUtils: load_log, save_log
 using SingleLineKites, SymbolicAWEModels2, Test
-using SingleLineKites: step!
+using SingleLineKites: load_kite, step!
 
 @testset "the kite with two plates" begin
     folder = joinpath(pkgdir(SingleLineKites), "data", "2plate")
@@ -126,6 +126,13 @@ using SingleLineKites: step!
         @test s.sys_state.depower ≈ 0.1 + 0.5 * 0.075
         @test tape() ≈ 2.8 + 0.5s.sys_state.depower atol = 1e-6
         @test s.sys_state.var_14 ≈ 0.3
+
+        # the mass of the KCU of the settings replaces that in the geometry
+        edit("settings.yaml", "v_steering: 0.2" => "v_steering: 0.2\n    kcu_mass: 3.5")
+        for (file, mass) in ((project, 1.0), (system, 3.5))
+            (; definition, parts) = load_kite(file)
+            @test definition.points[parts.kcu].extra_mass ≈ mass
+        end
     end
 
     @testset "errors" begin
