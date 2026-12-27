@@ -6,8 +6,7 @@ control unit below the bridle. It is built on
 as a copy of the plant of [V3Kite.jl](https://github.com/OpenSourceAWE/V3Kite.jl).
 
 > **Status:** early development. The package can fly the small test kite in `data/2plate`
-> and the V3 kite in `data/v3`. It cannot settle a kite yet, so a flight starts from the shape and the position in the
-> geometry file. The [plan](https://github.com/ufechner7/Plans/blob/main/SingleLineKites/PlanSingleLineKites.md)
+> and the V3 kite in `data/v3`, and settle both of them. The [plan](https://github.com/ufechner7/Plans/blob/main/SingleLineKites/PlanSingleLineKites.md)
 > lists the steps.
 
 ## Requirements
@@ -36,14 +35,15 @@ In the Julia session:
 
 ```julia
 using SingleLineKites
-kite = SingleLineKite("data/2plate/system.yaml"; sim_time = 2)
+kite = init(15.5, 50.0; system_yaml = "data/2plate/system.yaml", sim_time = 2)
 for _ in 1:kite.steps
     SingleLineKites.step!(kite; rel_steering = 0.5)
 end
 rad2deg(calc_heading(kite)), winch_force(kite)
 ```
 
-Without a controller, this kite turns back and dives after about 3 s.
+`init` settles the kite for this wind speed [m/s] and tether length [m], and saves the settled state. The next time, it
+loads this state. Without a controller, this kite soon turns back and dives.
 
 ## Tests
 

@@ -46,12 +46,12 @@ function KiteParts(config::KiteConfig, definition::SystemDefinition)
 end
 
 """
-    load_model(system_yaml; rel_depower = nothing) -> (; sam, config, parts, rel_depower)
+    load_kite(system_yaml; rel_depower = nothing) -> (; project, set, config, parts, rel_depower, definition, transforms)
 
-The initialised `SymbolicAWEModel` of the kite of the project file `system_yaml` at the position in its geometry file, without
-steering. `rel_depower` is the initial depower, by default the `depower` of the settings.
+Read the kite of the project file `system_yaml`, at the position in its geometry file and without steering. `rel_depower` is
+the initial depower, by default the `depower` of the settings.
 """
-function load_model(system_yaml; rel_depower = nothing)
+function load_kite(system_yaml; rel_depower = nothing)
     project = abspath(system_yaml)
     isfile(project) || error("the project file $project does not exist")
     set = Settings(project)
@@ -64,10 +64,15 @@ function load_model(system_yaml; rel_depower = nothing)
     definition, transforms = load_authoring(project_entry(project, "structural_geometry"); name = config.name, set)
     parts = KiteParts(config, definition)
     foreach(((k, len),) -> definition.segments[k].rest_length = len, tape_lengths(config, parts, rel_depower, 0.0))
+    return (; project, set, config, parts, rel_depower, definition, transforms)
+end
+
+"""The initialised `SymbolicAWEModel` of the `kite` from [`load_kite`](@ref)."""
+function build_model((; project, set, definition, transforms))
     vsm_set = VortexStepMethod.VSMSettings(project_entry(project, "vsm_settings"); data_prefix = false)
     only(vsm_set.wings).geometry_file = project_entry(project, "aero_geometry")
     aero = Dict(only(definition.wings).name => ContinuousAero())
     sam = SymbolicAWEModel(set, definition; transforms, vsm_set, aero)
     init!(sam; prn = false)
-    return (; sam, config, parts, rel_depower)
+    return sam
 end

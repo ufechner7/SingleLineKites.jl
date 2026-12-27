@@ -42,6 +42,10 @@ The difference of the positions is below 0.1 mm in straight flight and grows dur
 solver: it stays the same with a tolerance of 1e-7 and with FBDF. It is also not caused by `body_frame_damping`: without
 it, the difference is still about 9 mm. The cause is not known.
 
+It also settles the kite and flies it parked, with the same controller, but only for 80 s. In December 2026, the settled
+kite was at most 4.2 mm away from `v3_start.arrow`, and its winch force was 0.09 % lower. After 180 s, the elevation, azimuth
+and heading of the parked kite differed from `v3_parked.arrow` by less than 0.001° and the winch force by 0.01 N.
+
 ## Columns of `v3_flight.arrow`
 
 - `time` [s]

@@ -8,10 +8,19 @@
   settled V3 kite.
 - Add `SingleLineKite`, which loads a kite from data files, `step!`, and functions that read its state. A new file
   `kite_settings` names the KCU and the tapes of a kite and gives their lengths. The kite starts from the position in
-  its geometry file; settling and turbulence follow later.
+  its geometry file.
 - Add `drag_coeffs`, the separate drag coefficients of the wing, the tether, the bridle and the KCU, which `step!` also logs.
   Unlike in V3Kite.jl, the drag of the KCU is not also counted for the tether.
 - Add the V3 kite in `data/v3`, only with data files. The damping and the pretension that V3Kite.jl sets in its code are
   now in `struc_geometry.yaml`. In the reference flight of 5 s, the points are less than 1 cm and the winch force is less
   than 1 % away from V3Kite.jl.
+- Add `init`, which settles a kite and saves its state for the next time, and `warmup!`. A new file `settle_settings` has the
+  schedule of the settling. The name of a saved state has a hash of all files of the kite and of the flight condition. The
+  settled V3 kite differs by less than 1 cm from that of V3Kite.jl.
+  Differences from `init` of V3Kite.jl: `system_yaml` is required; `aero_mode`, `gc`, `remake_model` and `data_path` are gone;
+  the default of `depower_setpoint` is the depower of the settings; the kite is placed downwind also if the wind does not
+  come from the west; the default of the turbulence is that of the settings.
+- Add turbulence, with `use_turbulence` of `init` or of the settings.
+- Fix `v_wind_kite`, which was an error with a wind that changes with the height.
+- Remove the copied files of V3Kite.jl that are replaced or not needed.
 - Replace the dependency Parameters by Rotations.
