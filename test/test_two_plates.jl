@@ -8,7 +8,7 @@ if dirname(Pkg.project().path) in (dirname(@__DIR__), joinpath(dirname(@__DIR__)
     Pkg.activate(@__DIR__)
 end
 
-using KiteUtils: load_log, save_log
+using KiteUtils: KiteUtils, load_log, save_log
 using SingleLineKites, SymbolicAWEModels2, Test
 using SingleLineKites: load_kite, step!
 
@@ -48,6 +48,11 @@ using SingleLineKites: load_kite, step!
         @test isnan(upwind_dir([0.0, 0.0, 1.0]))
         @test calc_heading(s) ≈ state.heading atol = 1e-6
         @test calc_course(s) ≈ state.course atol = 1e-6
+        # both are 0 towards the zenith, and positive to the right seen from the ground station
+        wing(quantity) = run_value(s.sam, :wings, 1, quantity)
+        place = (wing(:elevation), wing(:azimuth))  # of the origin of the wing, which is not that of pos_kite
+        @test calc_heading(s) ≈ KiteUtils.calc_heading(wing(:Q_b_to_w), place...; respos = false) atol = 1e-6
+        @test calc_course(s) ≈ KiteUtils.calc_course(wing(:vel_w), place...; respos = false) atol = 1e-6
         @test winch_force(s) ≈ state.winch_force[1] rtol = 1e-6
         @test unstretched_length(s) ≈ state.l_tether[1] rtol = 1e-6
         @test unstretched_length(s) < tether_length(s) < 1.01unstretched_length(s)
