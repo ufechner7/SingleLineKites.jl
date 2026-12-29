@@ -17,4 +17,4 @@ SingleLineKites = {path = ".."}
 DiscretePIDs = "1"
 LaTeXStrings = "1"
 MakieControlPlotsClient = "0.1"
-WinchControllers = "0.6.6"
+WinchControllers = "0.6.7"

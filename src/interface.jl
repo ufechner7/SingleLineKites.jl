@@ -378,14 +378,15 @@ orient_euler(s::SingleLineKite) = SVector(quat2euler(QuatRotation(calc_orient_qu
 """
     calc_heading(s::SingleLineKite) -> Float64
 
-The heading of the kite [rad], 0 towards a higher elevation, and positive towards a higher azimuth.
+The heading of the kite [rad]: the direction of its nose, 0 towards the zenith, and positive to the right as seen from the
+ground station.
 """
 KiteUtils.calc_heading(s::SingleLineKite) = wing_value(s.sam, :heading)
 
 """
     calc_course(s::SingleLineKite) -> Float64
 
-The direction of the velocity of the kite [rad], counted as the heading.
+The course of the kite [rad]: the direction of its velocity, counted as the heading.
 """
 KiteUtils.calc_course(s::SingleLineKite) = wing_value(s.sam, :course)
 

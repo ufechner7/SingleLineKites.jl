@@ -41,3 +41,6 @@
   `data/gui.yml`. All solvers use the same settled state.
 - Use the solver `dnordsieckbdf_schur` instead of `FBDF` by default, in the settings of both kites and in `data/gui.yml.default`.
   With it, `simple_sinus.jl` runs 10 to 16 % faster. Each kite is settled again once.
+- BREAKING: `calc_course` and the course in the logs are 0 for a kite that flies towards the zenith, as the heading. They differ
+  by 180° from before. This is the convention of KiteUtils 0.15, which is now required, and comes with commit `52c52cb` of
+  SymbolicAWEModels2.jl.
